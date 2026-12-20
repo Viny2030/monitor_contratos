@@ -58,9 +58,12 @@ REINTENTOS = 3
 ESPERA_ENTRE_REINTENTOS = 15
 PAUSA_ENTRE_AVISOS = 1          # segundos entre requests a BORA
 # Topes del Decreto 1030/2016 art. 27 en módulos (compulsa abreviada hasta 1.000;
-# licitación privada hasta 5.000). Valor del módulo configurable (≈ $50.000 en 2026).
-# Antes había un umbral fijo de $10M, desactualizado.
-MODULO_ARS = float(os.getenv("MODULO_ARS", "50000"))
+# licitación privada hasta 5.000). Antes había un umbral fijo de $10M, desactualizado.
+# El modulo vale $40.000 desde el Dec. 666/2024 (art. 28 del Dec. 1030/2016). Hasta el
+# 2026-12-20 el valor por defecto era $50.000, sin norma que lo respaldara: en los datos
+# abiertos de COMPR.AR las compulsas por monto siguen cortando en $40 millones (ninguna
+# entre $40 y $50 millones de mayo a octubre de 2026). La variable MODULO_ARS lo cambia.
+MODULO_ARS = float(os.getenv("MODULO_ARS", "40000"))
 TOPES_MODULOS = [1_000, 5_000]
 UMBRAL_LICITACION = 1_000 * MODULO_ARS  # compatibilidad
 

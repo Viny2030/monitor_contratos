@@ -1127,7 +1127,7 @@ def monitor():
     # Organismos con muchos contratos de bajo monto (posible división para evadir umbral)
     fragmentacion = []
     if col_org:
-        UMBRAL = 1_000 * float(os.getenv("MODULO_ARS", "50000"))  # tope compulsa abreviada (1.000 módulos)
+        UMBRAL = 1_000 * float(os.getenv("MODULO_ARS", "40000"))  # tope compulsa abreviada (1.000 módulos de $40.000)
         df_bajo = df[df["_monto"].between(1, UMBRAL)]
         grp_f = df_bajo.groupby(col_org).agg(
             contratos=("_monto", "count"),

@@ -390,6 +390,10 @@ def _aplicar_cruce_comprar(df: pd.DataFrame) -> pd.DataFrame:
         df.loc[llenar, destino] = nuevo[llenar]
         if destino == "monto_adjudicado_bora":
             df.loc[llenar, "monto_fuente"] = "COMPR.AR"
+    from cruce_comprar import normalizar_cuit_comprar
+    for c in ("cuit_comprar", "cuit_proveedor"):
+        if c in df.columns:
+            df[c] = df[c].map(normalizar_cuit_comprar)
     try:
         from cruce_comprar import alerta
         df.loc[hay, "alerta"] = df.loc[hay].apply(lambda r: alerta(r.to_dict()), axis=1)

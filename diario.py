@@ -156,7 +156,7 @@ def _extraer_proveedor_v2(texto):
             # conservar sufijo societario con su punto final
             msoc=re.match(r'(.*?\b'+_SOC+r')(?=[\s,\(–\-]|$)',n.group(1).strip())
             if msoc and len(msoc.group(1))>3: nom=msoc.group(1).strip(' ,-–')
-            nom=nom.strip(' "“”')
+            nom=nom.strip(' "“”(')   # "XIDEN S.A.C.I. (CUIT ...)" dejaba el paréntesis abierto
             if len(nom)>3 and not re.match(r'(?i)(los|el|la)\s+rengl',nom):
                 return re.sub(r'\s+',' ',nom)
     return ""

@@ -637,6 +637,11 @@
   .main table{display:block;overflow-x:auto}
 }
 </style>
+  <style>
+    .lang-switch { display:flex; gap:4px; margin-left:12px; }
+    .lang-btn { background:transparent; border:1px solid var(--text3); color:inherit; border-radius:6px; padding:3px 9px; font-size:11px; cursor:pointer; }
+    .lang-btn[aria-pressed=true] { background:var(--text3); color:#fff; }
+  </style>
 </head>
 <body>
 <div class="layout">
@@ -651,6 +656,10 @@
     <div class="topbar-status">
       <div class="dot"></div>
       <span id="status-txt">cargando…</span>
+    </div>
+    <div class="lang-switch" data-no-i18n role="group" aria-label="Idioma / Language">
+      <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
     </div>
   </header>
 
@@ -1045,6 +1054,9 @@
         <p>Monitor de Contratos es una herramienta de transparencia sobre las contrataciones del Estado nacional argentino. Lee todos los días hábiles las adjudicaciones publicadas en el Boletín Oficial, las cruza con Comprar.gob.ar y con la Tesorería General de la Nación, ubica cada contrato en su marco normativo y señala patrones que merecen revisión.</p>
         <p><strong>No detecta delitos</strong> ni atribuye responsabilidades: sus resultados son indicadores algorítmicos de riesgo.</p>
 
+        <h2>Idioma de la pantalla</h2>
+        <p>Los botones <strong>ES / EN</strong>, arriba a la derecha, cambian el idioma de menús, títulos, filtros, tablas y gráficos; el enlace con <code>?lang=en</code> abre el sitio en inglés. Quedan en español los nombres de organismos y proveedores, el catálogo de normas de <em>Marco normativo</em> y las explicaciones de la IA.</p>
+
         <h2>Fuentes de datos y sus límites</h2>
         <ul>
           <li><strong>BORA (Boletín Oficial), Sección Tercera</strong> — índice diario de avisos. De cada adjudicación se descarga el PDF y se extraen CUIT, proveedor y monto. La extracción no siempre funciona: más de la mitad de los avisos queda sin CUIT y la mayoría sin monto (ver la sección <em>Sin CUIT</em>). Desde el 22/10/2026 el BORA no responde a servidores ubicados fuera de Argentina: por eso los reportes se generan en un equipo en Argentina (ver <em>Procesos</em>).</li>
@@ -1153,6 +1165,9 @@
         <h2>What is this system?</h2>
         <p>Contracts Monitor is a transparency tool on Argentina's national government procurement. Every business day it reads the contract awards published in the Official Gazette (BORA), cross-references them with the Comprar.gob.ar procurement portal and the National Treasury (TGN), places each contract in its legal framework, and flags patterns that deserve a closer look.</p>
         <p><strong>It does not detect crimes</strong> or assign responsibility: its results are algorithmic risk indicators.</p>
+
+        <h2>Display language</h2>
+        <p>The <strong>ES / EN</strong> buttons at the top right switch the language of menus, titles, filters, tables and charts; a link with <code>?lang=en</code> opens the site in English. Agency and supplier names, the list of rules in <em>Legal framework</em> and the AI explanations stay in Spanish.</p>
 
         <h2>Data sources and their limits</h2>
         <ul>
@@ -1371,6 +1386,7 @@
   </main>
 </div>
 
+<script src="/static/i18n.js"></script>
 <script>
 // ── ESTADO ──────────────────────────────────────────────────────────────────
 let MEACI = {};  // CUITs sancionados internacionalmente — cargado desde MEACI

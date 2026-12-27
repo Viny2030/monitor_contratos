@@ -64,6 +64,23 @@ _TIPOS = [("licitacion publica", "LPU"), ("licitacion privada", "LPR"), ("contra
           ("concurso publico", "CPU"), ("concurso privado", "CPR"), ("subasta", "SPU"), ("compulsa", "CDI")]
 
 
+def normalizar_cuit_comprar(valor) -> str:
+    """COMPR.AR publica muchos CUIT con el dígito verificador repetido
+    (30-716921812-2 en vez de 30-71692181-2). Se quita el repetido solo si los
+    11 dígitos que quedan validan (módulo 11); lo demás (p. ej. identificadores
+    extranjeros) se deja como viene."""
+    texto = "" if valor is None else str(valor).strip()
+    d = re.sub(r"\D", "", texto)
+    if len(d) == 12 and d[10] == d[11]:
+        d = d[:11]
+    if len(d) != 11:
+        return texto
+    s = sum(int(a) * m for a, m in zip(d[:10], [5, 4, 3, 2, 7, 6, 5, 4, 3, 2]))
+    if {11: 0, 10: 9}.get(11 - s % 11, 11 - s % 11) != int(d[10]):
+        return texto
+    return f"{d[:2]}-{d[2:10]}-{d[10]}"
+
+
 def _sin_acentos(t: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", str(t)) if unicodedata.category(c) != "Mn")
 
@@ -197,7 +214,7 @@ class IndiceComprar:
             "rubros": str(g["Rubros"].iloc[0]).strip("; "),
             "unidad_operativa": g["Descripcion_UOC"].iloc[0],
             "proveedor_comprar": provs["Descripcion_Proveedor"].iloc[0] if unico else "; ".join(provs["Descripcion_Proveedor"].astype(str).head(5)),
-            "cuit_comprar": provs["CUIT"].iloc[0] if unico else "",
+            "cuit_comprar": normalizar_cuit_comprar(provs["CUIT"].iloc[0]) if unico else "",
         }
 
 

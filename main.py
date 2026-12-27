@@ -185,6 +185,9 @@ def _cargar_df() -> pd.DataFrame:
     # reemplaza el cruce viejo de los reportes y completa CUIT, proveedor y
     # monto vacíos con los del mismo proceso.
     df_total = _aplicar_cruce_comprar(df_total)
+    # Reportes ya generados con el nombre cortado en "XIDEN S.A.C.I. (".
+    if "proveedor_adjudicado" in df_total.columns:
+        df_total["proveedor_adjudicado"] = df_total["proveedor_adjudicado"].astype(str).str.replace(r"\s*\($", "", regex=True)
     # Después del cruce, que recalcula la alerta: "cobró" sólo si el cruce fue por CUIT.
     df_total = normalizar_df(df_total)
     # Recalcular el riesgo con las reglas vigentes (los reportes viejos guardaron el
@@ -1223,8 +1226,11 @@ def sin_cuit(
         return {"total": 0, "data": [], "por_organismo": [], "por_mes": []}
     total_general = len(df)
     df = df[df[col_cuit].astype(str).str.strip() == ""].copy()
+    canceladas = 0
     if "cancelada" in df.columns:
-        df = df[~df["cancelada"].astype(str).str.lower().isin(["true", "1"])]
+        es_cancelada = df["cancelada"].astype(str).str.lower().isin(["true", "1"])
+        canceladas = int(es_cancelada.sum())
+        df = df[~es_cancelada]
     if organismo:
         df = df[_contiene(df["organismo_base"], _expandir_sigla(organismo))]
     col_prov = _col(df, ["proveedor_adjudicado"])
@@ -1250,6 +1256,7 @@ def sin_cuit(
         "total":          len(df),
         "porcentaje":     round(len(df) / total_general * 100, 1) if total_general else 0,
         "con_nombre_proveedor": con_nombre,
+        "canceladas_no_listadas": canceladas,
         "por_organismo":  [{"organismo": k, "avisos": int(v)} for k, v in por_org.items()],
         "por_mes":        [{"mes": k, "avisos": int(v)} for k, v in por_mes.items()],
         "limit": limit, "offset": offset,

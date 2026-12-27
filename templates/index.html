@@ -2127,7 +2127,7 @@ async function cargarSinCuit() {
     const d = await api('/api/sin-cuit?' + params);
     document.getElementById('sincuit-resumen').innerHTML = `
       <div class="kpi-grid" style="margin-bottom:16px">
-        <div class="kpi"><div class="kpi-val">${d.total.toLocaleString()}</div><div class="kpi-lbl">Avisos sin CUIT${org ? '' : ` · ${d.porcentaje}% del total`}</div></div>
+        <div class="kpi"><div class="kpi-val">${d.total.toLocaleString()}</div><div class="kpi-lbl">Avisos sin CUIT${org ? '' : ` · ${d.porcentaje}% del total`}${!org && d.canceladas_no_listadas ? ` · sin contar ${d.canceladas_no_listadas} cancelados (el grafo sí los cuenta)` : ''}</div></div>
         <div class="kpi"><div class="kpi-val">${d.con_nombre_proveedor}</div><div class="kpi-lbl">Con nombre de proveedor</div></div>
       </div>
       ${org ? '' : `<div class="card" style="margin-bottom:16px"><div class="card-title">🏛️ Organismos con más avisos sin CUIT</div>

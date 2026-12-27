@@ -623,6 +623,20 @@
       .chart-row { grid-template-columns: 1fr; }
     }
   </style>
+<style>
+/* celular */
+@media (max-width:768px){
+  .layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}
+  .topbar{flex-wrap:wrap;padding:8px 14px;gap:6px;position:static}
+  .topbar>div{min-width:0}.topbar-logo,.topbar-sub{white-space:normal}.topbar-sep{display:none}
+  /* sin esto no había forma de cambiar de sección en el teléfono */
+  .sidebar{display:flex;flex-direction:row;overflow-x:auto;padding:0;border-right:0;border-bottom:1px solid var(--border)}
+  .sidebar .nav-section,.sidebar .sidebar-footer{display:none}
+  .sidebar .nav-item{white-space:nowrap;padding:10px 12px;border-left:0}
+  .main{min-width:0;padding-left:14px;padding-right:14px}
+  .main table{display:block;overflow-x:auto}
+}
+</style>
 </head>
 <body>
 <div class="layout">

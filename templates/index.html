@@ -251,6 +251,7 @@
       margin-bottom: 20px;
     }
     canvas { max-height: 260px; }
+    .grafo-canvas canvas { max-height: none; }
 
     /* ── FILTERS ── */
     .filters {
@@ -2329,7 +2330,7 @@ function dibujarGrafo(d) {
     .sort((a, b) => valor(b) - valor(a)).slice(0, n).map(x => x.id);
   const principales = [...mayores('organismo', x => x.avisos, 16), ...mayores('proveedor', x => x.organismos, 8)];
   const ajustar = rotulosLegibles(GRAFO.red, datos, nodos, principales);
-  GRAFO.red.once('stabilizationIterationsDone', () => { GRAFO.red.setOptions({ physics: false }); GRAFO.red.fit(); ajustar(); });
+  GRAFO.red.once('stabilizationIterationsDone', () => { GRAFO.red.setOptions({ physics: false }); GRAFO.red.setSize('100%', cont.clientHeight + 'px'); GRAFO.red.redraw(); GRAFO.red.fit(); ajustar(); });
   GRAFO.red.on('zoom', ajustar);
   GRAFO.red.on('click', e => { if (e.nodes.length) mostrarNodoGrafo(e.nodes[0]); });
   GRAFO.red.on('doubleClick', e => { if (e.nodes.length) abrirPerfilDesdeGrafo(e.nodes[0]); });
